@@ -1,0 +1,5 @@
+# 将堆内存监视器加入 DSH profile（无配置项）。
+- insert:
+    - id: dsh-heap-meter
+      name: dsh-heap-meter
+      config: {}

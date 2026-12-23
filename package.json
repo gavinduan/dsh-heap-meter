@@ -1,0 +1,64 @@
+{
+  "name": "dsh-heap-meter",
+  "version": "0.1.0",
+  "description": "在 DSH 对话输入框底部实时显示服务的 V8 堆内存占用，按占用率分色预警，并支持手动 / 自动 full GC。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "scripts",
+    "docs",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/selftest-host.mjs && node --max-old-space-size=256 scripts/selftest-auto.mjs",
+    "test:host": "node scripts/selftest-host.mjs",
+    "test:auto": "node --max-old-space-size=256 scripts/selftest-auto.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "heap",
+    "memory",
+    "gc",
+    "v8",
+    "monitor"
+  ],
+  "author": "Gavin Duan (https://github.com/gavinduan)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gavinduan/dsh-heap-meter.git"
+  },
+  "homepage": "https://github.com/gavinduan/dsh-heap-meter#readme",
+  "bugs": {
+    "url": "https://github.com/gavinduan/dsh-heap-meter/issues"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+.cache/
+.tmp/
+
+# Full-window dev screenshot (contains unrelated workspace content); hero.png is the cropped version.
+docs/preview-auto-gc-default.png

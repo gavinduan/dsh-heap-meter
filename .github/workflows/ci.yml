@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  test:
+    name: Build & self-test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install dev dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build client bundle
+        run: npm run build
+
+      - name: Check built client is up to date
+        run: git diff --exit-code -- lib/client.js
+
+      - name: Host self-test
+        run: node scripts/selftest-host.mjs
+
+      - name: Auto-GC self-test (small heap)
+        run: node --max-old-space-size=256 scripts/selftest-auto.mjs
