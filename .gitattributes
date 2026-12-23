@@ -1,0 +1,4 @@
+# Keep LF line endings in the working tree on every platform so a rebuilt
+# lib/client.js compares byte-for-byte equal to the committed bundle on Windows too.
+* text=auto eol=lf
+*.png binary
